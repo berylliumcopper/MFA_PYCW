@@ -1,0 +1,27 @@
+# Only reviewed site files and repository metadata are eligible for Git.
+*
+!/.gitattributes
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/assets/
+!/assets/glyphs.png
+!/assets/offline.js
+!/content/
+!/content/ch1.js
+!/content/ch2.js
+!/content/ch3.js
+!/content/ch4.js
+!/content/ch5.js
+!/content/ch6.js
+!/content/levels.js
+!/content/library.js
+!/src/
+!/src/app.js
+!/src/engine.js
+!/src/glyphs.js
+!/src/language.js
+!/src/play.js
+!/src/render.js
+!/src/style.css
