@@ -63,7 +63,10 @@ function decode(text,profile,themes){
  }
  d.slots=true;
  if(profile==='blank')d.practice=true;
- if(profile==='solved')d.previewReady=true;
+ if(profile==='solved'){
+  d.previewReady=true;
+  d.namesMigrated=true; // Respect the explicit display setting in a backup.
+ }
  return d;
 }
 globalThis.Saves={defaults,encode,decode,level,chapter};

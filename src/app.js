@@ -24,7 +24,7 @@ if(mode==='solved'||(local&&(mode===''||mode==='1')))debug='solved';
 else if(local&&mode==='blank')debug='blank';
 const store='mfa.pycw.1'+(debug?'.debug.'+(debug==='blank'?'1':'solved'):'');
 const themes=['star','ice','paper','homeplanet'];
-let data={proofs:{},solved:{},drafts:{},scroll:{},showNames:!!debug,theme:themes[0]},offline=false;
+let data={proofs:{},solved:{},drafts:{},scroll:{},showNames:false,theme:themes[0]},offline=false;
 try{Object.assign(data,JSON.parse(localStorage.getItem(store)||'{}'))}catch{offline=true}
 delete data.scale; // Ignore the retired size setting in older saves.
 if(!data.slots){
@@ -33,6 +33,12 @@ if(!data.slots){
  data.slots=true;
 }
 Saves.defaults(data);
+// Older solved profiles saved the old "on" default even without a click.
+// Migrate that one option once, keeping the saved page and edits intact.
+if(debug==='solved'&&!data.namesMigrated){
+ data.showNames=false;
+ data.namesMigrated=true;
+}
 const profile=debug||'normal';
 let recordScroll=null,scrollTimer;
 function watchScroll(el,capture){
@@ -398,7 +404,7 @@ function chapter(ch,jump){
   if(kind==='q'){
    const id=ch+'.'+t;
    const q=question(id,body);questions[id]=q;content.append(q);
-   const seek=()=>debug==='solved'?Game.play(id):q.scrollIntoView({block:'center'});
+   const seek=()=>q.scrollIntoView({block:'center'});
    quick.append(btn(String(t),seek,data.solved[id]?'solved':data.proofs[id]?.length?'partial':'','seek-'+id));
   }else if(ch===5&&kind==='hint'&&questions['5.24']){
    const fold=el('details','fold',el('summary','',g(t)),prose(body));content.append(fold);
