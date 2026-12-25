@@ -15,16 +15,15 @@ function loadScript(src){
 // A file tab needs its blob mask before the first glyph is rendered.
 const file=location.protocol==='file:';
 if(file)await loadScript('assets/offline.js');
-// Hosted games ignore all preview parameters. Local previews also need
-// the optional fixture, which is absent from the public repository.
-let debug=null;
+// Only an explicit solved preview loads the example proofs online.
+// The practice profile and short aliases are for local development.
 const loopback=['127.0.0.1','localhost'].includes(location.hostname);
-if(loopback||file){
- const preview=document.documentElement.hasAttribute('data-preview')||(loopback&&location.port==='8747');
- const mode=params.get('debug')??(preview?'solved':null);
- if(['','1','solved','blank'].includes(mode)&&await loadScript('debug/proofs.js')&&globalThis.DEBUG_PROOFS)
-  debug=mode==='blank'?'blank':'solved';
-}
+const local=loopback||file;
+const preview=document.documentElement.hasAttribute('data-preview')||(loopback&&location.port==='8747');
+const mode=params.get('debug')??(local&&preview?'solved':null);
+let debug=null;
+if(mode==='solved'||(local&&(mode===''||mode==='1')))debug='solved';
+else if(local&&mode==='blank')debug='blank';
 const store='mfa.pycw.1'+(debug?'.debug.'+(debug==='blank'?'1':'solved'):'');
 const themes=['star','ice','paper','homeplanet'];
 let data={proofs:{},solved:{},drafts:{},scroll:{},showNames:!!debug,theme:themes[0]},offline=false;
@@ -337,6 +336,8 @@ function startPage(){
 // edited profiles. Validate the whole replay before changing the saved slot.
 if(debug==='solved'){
  try{
+  if(!await loadScript('debug/proofs.js')||!globalThis.DEBUG_PROOFS)
+   throw Error('Could not load example proofs');
   const proofs=globalThis.DEBUG_PROOFS,solved={};
   for(const [id,commands] of Object.entries(proofs)){
    if(!PY.create(id,commands).won)throw Error('Invalid replay '+id);

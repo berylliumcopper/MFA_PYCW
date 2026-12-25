@@ -17,6 +17,8 @@
 !/content/ch6.js
 !/content/levels.js
 !/content/library.js
+!/debug/
+!/debug/proofs.js
 !/src/
 !/src/app.js
 !/src/engine.js
