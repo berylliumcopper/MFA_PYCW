@@ -158,7 +158,7 @@ function signature(k,field=-1,ch=0){
  Lang.specs[k].split(' ').forEach((type,i)=>{
   if(k==='a1'&&ch===1&&type==='m?')return;
   const optional=/[?*]/.test(type);
-  const t=type==='l'&&['r22','r33'].includes(k)?'key number':Lang.types[type.replace(/[+?*]/,'')];
+  const t=type==='l'&&['r22','r33'].includes(k)?'key de number':Lang.types[type.replace(/[+?*]/,'')];
   const prefix=type.endsWith('+')?'1 or more ':type.endsWith('*')?'0 or more ':'';
   sig.append(glyphs(prefix+t,(optional?'optional ':'')+(field===i?'expected':'')));
  });

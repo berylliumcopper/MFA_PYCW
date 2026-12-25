@@ -237,12 +237,12 @@ function stats(){
  for(const c of ids){
   const open=unlocked(c), n=list(c).reduce((a,id)=>a+(data.proofs[id]?.length||0)+PY.levels[id].premises.length,0);
   total+=n;
-  const row=box('stat',btn('chapter '+c,open?()=>{close();chapter(c)}:null),
+  const row=box('stat',btn(Lang.chapterName(c),open?()=>{close();chapter(c)}:null),
     g('win . '+done(c)+' . '+PY.minimum[c]+' . '+PY.counts[c]),g('wordline . '+n),statusBar(c));
   body.append(row);
  }
  body.append(box('stat total',g('all'),g('win . '+ids.reduce((a,c)=>a+done(c),0)+' . 62 . 78'),g('wordline . '+total)),
- prose('first number be you win de riddle de amount\nsecond number be you must win de riddle de amount for unlock next chapter\nthird number be all riddle de amount\nriddle give de sentence also be wordline'));
+ prose('first number be you solve de riddle de amount\nsecond number be you must solve de riddle de amount\nthird number be all riddle de amount\nexample . in first chapter . if you solve 4 riddle . then you unlock second chapter\nriddle give de sentence also be wordline'));
 }
 function chapterCard(c){
  const open=unlocked(c);
@@ -381,7 +381,7 @@ function goal(id,pick,withPremises=true){
 function question(id,note){
  const l=PY.levels[id],card=box('block question');
  card.dataset.question=id;
- const row=box('blockhead',g('riddle '+l.chapter+' . '+l.level),g(data.solved[id]?'complete':l.open?'you whether can prove':'prove'));
+ const row=box('blockhead',g('riddle '+l.chapter+' . '+l.level),g(data.solved[id]?'complete':l.open?'you whether can prove this':'prove'));
  card.append(row,goal(id),prose(note));
  if(l.open)card.append(g('you can ignore this riddle','optional'));
  card.append(btn(data.solved[id]?'see prove ness':'prove',()=>Game.play(id),'go','solve-'+id));
@@ -391,12 +391,12 @@ function question(id,note){
 function chapter(ch,jump){
  if(!unlocked(ch))return home();
  visit(ch);document.body.dataset.screen='read';
- const nav=top('chapter '+ch,home,btn('complete de amount',stats,'quiet','stats'),btn('tutorial',()=>manual(),'quiet','tutorial'));
+ const nav=top(Lang.chapterName(ch),home,btn('complete de amount',stats,'quiet','stats'),btn('tutorial',()=>manual(),'quiet','tutorial'));
  const chapters=box('chapterTabs',ids.map(c=>btn(String(c),unlocked(c)?()=>chapter(c):null,c===ch?'selected':'')));
  const sidebar=box('sidebar',g('chapter','sideTitle'),chapters,g('riddle','sideTitle'));
  const quick=box('quick'),article=el('article','reader'),content=box('column');
  article.append(content);
- const titleRow=box('chapterTitle',g('chapter '+ch),g(title(ch)));
+ const titleRow=box('chapterTitle',g(Lang.chapterName(ch)),g(title(ch)));
  content.append(titleRow);
  sidebar.append(quick,box('sidefoot',g('win . '+done(ch)+' . '+PY.minimum[ch]),statusBar(ch)));
  const questions={};
@@ -410,8 +410,8 @@ function chapter(ch,jump){
    const fold=el('details','fold',el('summary','',g(t)),prose(body));content.append(fold);
   }else content.append(block(kind,t,body,ch,lesson));
  }
- const next=box('ending',g('chapter '+ch+' . end'));
- next.append(g('win '+PY.minimum[ch]+' riddle for unlock '+(ch<6?'next chapter':'game creator')));
+ const next=box('ending',g(Lang.chapterName(ch)+' . end'));
+ next.append(g('solve '+PY.minimum[ch]+' riddle for '+(ch<6?'unlock next chapter':'complete this chapter')));
  next.append(btn(ch<6?'next chapter':'game creator',unlocked(ch+1)?()=>ch<6?chapter(ch+1):ending():null,'primary','next'));
  content.append(next);
  root.replaceChildren(nav,box('readLayout',sidebar,article));

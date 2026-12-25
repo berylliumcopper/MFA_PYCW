@@ -66,7 +66,7 @@ function play(id){
   feedback.append(btn('replace',()=>{
    const {body,close}=modal('replace');
    const selected=new Set(),view=box('expression');
-   body.append(expression(eq),prose('click dot for choose dot'),view,btn('write',()=>{
+   body.append(expression(eq),prose('click dot for replace this dot\nagain click this dot for anti prev modify ness'),view,btn('write',()=>{
     const result=model.tokens.slice();
     for(const i of [...selected].sort((a,b)=>b-a))result.splice(i,edits.get(i)-i,...to);
     close();at=draft.length;replace=false;insert(['br',...result]);
@@ -379,11 +379,11 @@ function play(id){
  const symbols=box('symbols',palette.map(([cls,words])=>box(cls,words.map(key))),helpers);
  for(const word of ['x5','x6','x7','op','scope'])keyButtons.get(word).disabled=pos<({op:501,scope:515}[word]||401);
  const keyboard=box('keyboard',basics,ruleGrid,box('lowerGrid',numbers,symbols));
- const question=box('target',box('targetTitle',g('riddle '+ch+' . '+level.level),g(level.open?'you whether can prove':'prove')),
+ const question=box('target',box('targetTitle',g('riddle '+ch+' . '+level.level),g(level.open?'you whether can prove this':'prove')),
   goal(id,pick,false));
  const note=BOOK[ch].blocks.find(b=>b[0]==='q'&&b[1]===level.level)?.[2];
  if(note)question.append(prose(note));
- const header=top('chapter '+ch,()=>chapter(ch,id),btn('tutorial',()=>manual(id),'quiet','tutorial'));
+ const header=top(Lang.chapterName(ch),()=>chapter(ch,id),btn('tutorial',()=>manual(id),'quiet','tutorial'));
  const left=box('proofArea',question,history,stateTools);
  const board=box('board',input,keyboard,actions);
  App.visit(id);

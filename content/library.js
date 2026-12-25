@@ -1,68 +1,78 @@
 // Reference material and feedback outside the six chapters.
 globalThis.LIB = {
  help:[
- ['book',`in book . left click number for choose chapter
-click red square for start prove
-click tutorial for see write method
-click complete de amount for see wordline de amount`],
- ['write computer sentence',`you first choose 1 green rule
-you second write each part in this rule
+ ['book',`left click chapter de number for choose chapter
+left click riddle de number for read riddle
+left click red square for start prove
+click tutorial for learn write method
+click complete de amount for see you solve de riddle de amount`],
+ ['write computer sentence',`you first click basic rule . rule or green if
+you second write each part from left to right
 you third click answer
-rule de down word be each part de type
-if last part de word be dark . then you can write computer sentence without this part
-click empty square for choose position
-you choose de empty square de outline be bright
-click prev for choose prev empty square . click next for choose next empty square
-click tutorial for see rule and example`],
+example
+@axiom1(0--1--w)
+in green square . rule de down word be each part de type
+if last part de word be dark . then you can write computer sentence without last part
+click empty square for write in this square
+if you choose 1 square . then this square de outline be bright
+click next de left prev for choose prev empty square
+click next for choose next empty square
+while you prove . click tutorial for read rule and example`],
  ['dot and number',`click startpoint for write startpoint
 click endpoint for write endpoint
-you can also click positive integer
+you also can click positive integer
 if lock de number or key de number be 0 . then click 0
 num be number de word
 56 be 2 num
 57 be 3 num
-for write 8 . first click 7 . second click 1
-for write 2 number . 7 and 1
+first click 7 . second click 1
+game write 8
 first click 7 . second click empty word . third click 1
-click x . y . z or w for write variable
-for write variable with number . first click variable . second click number`],
+game write 2 number . 7 and 1
+click x . y . z . w . x5 . x6 or x7 for write variable
+you also can first click variable . second click number
+example . click variable . click 7 . click 1
+@x(8)`],
  ['sequence and item',`click sequence for start sequence
 write dot from left to right
 game write 1 empty word between 2 dot
 if line have lock . then write lock and lock de number between 2 dot
 click sequence for start next sequence
 if stage have 0 sequence . then click empty
-if dot have key . then write each key with number
-after write all key on this dot . click on
-click this dot
-click first key in stage for copy item func
-@[{0--1-L(0)-w,1--2},<2~{K(0),K*(1)}>]`],
+if dot have key . then first write each key with number
+second click on . third write this dot
+example . 2 have key 0 and single key 1
+click key . click 0 . click single key . click 1 . click on . click 2
+@<2~{K(0),K*(1)}>
+@[{0--1-L(0)-w,1--2},<2~{K(0),K*(1)}>]
+in this stage . click key 0 for copy item func`],
  ['wordline',`click wordline de number for write this number
+click wordline de right prev . click 1
 prev 1 mean last wordline
 prev 2 mean last2 wordline
 click number de down rule for see you write de computer sentence
-click sequence for copy this sequence
-if you want write sequence de number . then click sequence
+in wordline or riddle . click sequence word for copy sequence
+if you want write sequence de number . then click sequence word
 if you want write line de number . then click line de right dot
-click dot for copy dot
-click group for copy group
-click can win or cannot win for copy stage de sentence
-click in or out for copy dot be in group or dot be out group de sentence`],
+click dot for copy dot . click group word for copy group
+click can win or cannot win for copy this sentence
+click in or out for copy this sentence
+in basic rule 3 . click in or out for copy dot and group`],
  ['replace dot',`in rule 4 . 3 . first choose 2 wordline
 example . first wordline
 @in(x(1),{x(2)})
 second wordline
 @beatable([{x(1)--x(1)}])
-click replace for choose dot
+click replace
 if you click first x . then y replace first x
 @beatable([{x(2)--x(1)}])
 if you click this y . then x replace y
 click write for copy new sentence
-if you no click replace and click answer . then y replace all x
+if you click answer without click replace . then y replace all x
 @beatable([{x(2)--x(2)}])`],
- ['dot group',`in this game . first click group . second write each dot in group
-if group have 1 or more dot . then game write de before group
-if group have 2 or more dot . then game write and word before last dot
+ ['dot group',`first click group . second write each dot in group
+if group have 1 or more dot . then game write de group on last dot de right
+if group have 2 or more dot . then game write and word on last dot de left
 click group . click 1
 @{1}
 click group . click 1 . click 2
@@ -71,88 +81,96 @@ click group . click 1 . click 2 . click 3
 @{1,2,3}
 if group have 0 dot . then first click group . second click empty
 @{}
-for write sentence . first click in or out
-game write be in or be out between 2 empty square
-first square be for dot . second square be for group
+click in . game write be in between 2 empty square
+click out . game write be out between 2 empty square
+write dot in left square . write group in right square
 example . click in . click x . click group . click 1 . click 2
 @in(x(1),{1,2})
 click in . click x . click group . click startpoint . click endpoint
 @in(x(1),{0,w})
 click out . click y . click group . click empty
 @out(x(2),{})`,'group'],
- ['sentence',`in this example . x and y be sentence
-for no x . first click no . second write x
+ ['sentence',`in next example . x and y be sentence
+first click no . second write x
+game write no x
 @not(in(1,{1,2}))
 1 be number in 1 and 2 de group
 so this sentence be no
-for x or y . first click or . second write x . third write y
+click or . game write or word between 2 empty square
+write x in left square . write y in right square
 @or(in(1,{1}),out(2,{1}))
-for x and y . first click and . second write x . third write y
+click and . game write and word between 2 empty square
+write x in left square . write y in right square
 @and(in(1,{1}),out(2,{1}))
-for if x then y . first click if . game write then word for you
-second write x . third write y
+click if . game write if word and then word
+write x in first square . write y in second square
 @imp(out(2,{1}),not(in(2,{1})))
-you can first click second empty square for write y
+you also can first click right square for write y
+second click left square for write x
 click green if for start if
 @assumption(in(x(1),{1,2}))`],
- ['clause',`in this game . if x or y be clause in other sentence
+ ['clause',`in this game . if x or y be other sentence de clause
 then game write or ness by x or y
-if x and y be clause in other sentence
+if x and y be other sentence de clause
 then game write and ness by x and y
-game write ness by for you
 example . click no . click or . write 2 clause
 @not(or(in(1,{1}),out(1,{1})))
-in riddle or wordline . click no for copy this sentence
-click or for copy this clause
+in riddle or wordline . click no word for copy this sentence
+click or word for copy this clause
 @or(in(1,{1}),out(1,{1}))
-for copy x and y . click connect pair clause de and word
-for copy if x then y . click if word
-for copy sentence with each or some . click each or some`],
+if and word connect 2 clause . then click and word for copy this sentence
+click if word for copy if x then y
+click each or some for copy sentence with this word`],
  ['logic sentence',`in basic rule 4 . you first write logic sentence
-in this logic sentence . each sentence have number
-you second write each sentence from 1 to most number
+in this logic sentence . each sentence symbol have number
+you second write 1 sentence for each number from 1 to most number
 @axiom4(or(p(1),not(p(1))),in(x(1),{1}))
-for write sentence symbol 1 . click sentence . click 1
+click sentence . click 1 for write first sentence symbol
 example . first click and
 click or . write sentence 1 . write sentence 2
 click or . write sentence 3 . write sentence 4
 @and(or(p(1),p(2)),or(p(3),p(4)))
 if each sentence symbol be no . then this logic sentence be no
 so this logic sentence no fit basic rule 4`,'logic'],
- ['each and some',`for write each or some . first click this word
+ ['each and some',`first click each or some
 second write variable . third write clause
 @any(x(1),exist(x(2),in(x(1),{x(2)})))
 example . click each . click x . click and . write 2 clause
 @any(x(1),and(in(x(1),{1,2}),out(x(1),{3})))
-in each x de clause . game write and ness by
-question mean this riddle de sentence
+in each x de clause . game write and ness by`],
+ ['question and wordline',`question mean you must prove de sentence
 wordline 1 mean first wordline de sentence
-you can also click clause in question for copy clause
+you also can click riddle de clause for copy this clause
 clause 1 mean next sentence de first clause
 clause 2 mean next sentence de second clause
 @operand(and(in(1,{1}),out(2,{1})),2)
+game write second clause
 @out(2,{1})
-variable de clause mean each or some connect de clause
+in sentence with each or some . you can choose this variable de clause
 @scope(any(x(1),in(x(1),{x(1)})))
+game write each x de clause
 @in(x(1),{x(1)})`],
- ['modify',`in write window . click empty square for write in this square
-click connect 2 clause de word for choose this sentence
-for dot be in group or dot be out group . click in or out for choose this sentence
-click erase . 1 empty square replace you choose de sentence
+ ['modify',`while you write sentence
+click empty square for write in this square
+if and word connect 2 clause . then click and word for choose this sentence
+if you click erase . then 1 empty square replace this sentence
 click anti for anti prev modify ness
-you also can change word without erase
-example . choose and word . click or . pair clause unchange
-choose and word . click no . game write no word and 1 new empty square
+you also can replace and word without erase
+example . click and word . click or
+or word replace and word . pair clause unchange
+click or word . click no
+no word and 1 empty square replace this sentence
+click in or out for choose sentence with this word
 while you write other word
 click word for choose word
 if you click new word . then new word replace you choose de word
 again click you choose de word for write on this word de left
-click space for continue write
+click write window de space for continue write
 click empty word for write empty
 click new wordline for start new wordline
 click erase for erase last word
 click destroy for erase all word
-click erase wordline for erase last wordline in prove ness
+click erase wordline for erase prove ness de last wordline
 click again for again write this wordline
 you cannot erase riddle give de sentence
 click leave for read book
@@ -167,13 +185,14 @@ if group have 0 dot . then group de amount be 0
 if first group be 1 . 3 and 5
 second group be 2 and 3
 then 3 be number in first group and in second group
-1 . 2 . 3 and 5 be number in first group or in second group
-1 and 5 be number in first group and out second group`],
+1 and 5 be in first group and out second group
+2 be out first group and in second group
+in 1 . 2 . 3 and 5 de group . each be in first group or in second group`],
  ['sequence de group and item de group',`in this game . stage can have 2 same sequence
 dot can have 2 same key
 @<2~{K(1),K(1),K(2)}>
 on 2 . key de amount be 3
-erase 1 key 1
+erase 1 key with number 1
 @<2~{K(1),K(2)}>
 now key de amount be 2
 erase key 2
@@ -185,13 +204,12 @@ key de amount no lessthan 0`],
 in func . y equal x plus 1
 if x equal 1 then y equal 2
 if x equal 3 then y equal 4
-in this game . item func be from dot to item de group
-each dot have 1 item de group
+in this game . each dot have 1 item de group
+item func on this dot be this group
 2 different dot can have same item de group
 @<1~{K(3)},2~{K(3)}>
 if dot have 0 item . then this group de amount be 0`],
- ['if and then',`in this game . sentence 1 be x . sentence 2 be y
-first clause be x . second clause be y
+ ['if and then',`in next sentence . first clause be x . second clause be y
 @imp(p(1),p(2))
 if x be yes and y be yes . then this sentence be yes
 if x be yes and y be no . then this sentence be no
@@ -210,28 +228,19 @@ x exponent2 lessthan 4 ifthen x morethan negative 2 and x lessthan 2`]
  ],
  end:[
  ['book for learn logic',`first book . logic for math scientist
-terran modify this book . 1988
+modify de variant . 1988
 second book . logic . third variant . 2014
-third book . math . picture and art
-terran translate this book . 1997
-plural me learn logic by this 3 book`],
- ['game creator',`real strong create this logic game
-plural person help create this game
-some draw picture . some write computer sentence . some test game
-game creator take idea from teacher and other logic game
-artless game create message from mankind
-me thank all helper and tester`],
- ['thank you',`from startpoint to endpoint
-from first sentence to prove ness
-me thank you for play
-me hope you take fun ness by play`]
+third book . math . picture and shake air de art
+translate de variant . 1997`],
+ ['other helper',`real strong thank tester and other helper
+real strong also thank logic teacher and other logic game de creator`]
  ],
  errors:{
  syntax:'you write de sentence no fit this rule',unavailable:'you cannot use this rule in this riddle',
- limit:'amount morethan limit',reference:'this wordline inexist',scope:'after end if . you cannot use this wordline',
- assumption:'choose last no end de if de first wordline',type:'you cannot use this type de sentence',index:'this number be out group',
+ limit:'amount morethan limit',reference:'this wordline inexist',scope:'after you end this if . you cannot use this wordline',
+ assumption:'in all you no end de if . choose last if de first wordline',type:'you cannot use this type de sentence',index:'you cannot choose this number',
  chain:'this sequence no fit this rule',key:'key or lock no fit this rule',variable:'you cannot use this variable',
- mismatch:'you choose de wordline no fit this rule',contradiction:'this pair sentence no fit this rule',
+ mismatch:'you choose de wordline no fit this rule',contradiction:'you cannot end this if by this pair sentence',
  substitution:'new dot cannot replace this dot',free:'you cannot use this variable in this rule',
  tautology:'this logic sentence can be no',data:'computer cannot store or read this data'
  }

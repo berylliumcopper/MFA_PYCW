@@ -10,9 +10,12 @@ const specs = {
  r41:'r v',r42:'r r',r43:'r r f?',r44:'r r v v r*',
  r51:'r r',r52:'r r r',r53:'r',r54:'r x',r55:'r',r56:'r v',r61:'r r'
 };
-const types = {c:'sequence',m:'item func',p:'logic sentence',s:'stage',f:'sentence',v:'dot',g:'group',r:'wordline number',l:'lock number',b:'yes or no',x:'variable',cN:'sequence number',eN:'line number'};
+const types = {c:'sequence',m:'item func',p:'logic sentence',s:'stage',f:'sentence',v:'dot',g:'group',r:'wordline de number',l:'lock de number',b:'yes or no',x:'variable',cN:'sequence de number',eN:'line de number'};
 const labels = {as:'if',bt:'can win',ubt:'cannot win',in:'in',out:'out',not:'no',imp:'if',then:'then',any:'each',exist:'some',p:'sentence',seq:'sequence',sk:'single key',goal:'question',ref:'wordline',var:'variable',w0:'endpoint',last:'prev',op:'clause',scope:'variable de clause',slot:'empty'};
 const variables=['x','y','z','w','x5','x6','x7'];
+// Chapter headings use ordinals. Rule identifiers and command tokens keep
+// the same numeric labels as the writing board.
+const chapterName=n=>([null,'first','second','third'][n]||n+' th')+' chapter';
 const ruleName=k=> k==='as'?'assumption':k.startsWith('a')?'axiom'+k[1]:'rule'+k[1]+'.'+k[2];
 function name(k){
  if(!k) return '';
@@ -489,5 +492,5 @@ function migrate(tokens,infix){
  }
  return out;
 }
-globalThis.Lang={specs,types,name,variables,fromCode,compile,written,migrate,split,idFor,ruleName,blank,slots,slotName,template,nextSlot};
+globalThis.Lang={specs,types,name,chapterName,variables,fromCode,compile,written,migrate,split,idFor,ruleName,blank,slots,slotName,template,nextSlot};
 })();
