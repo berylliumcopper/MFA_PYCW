@@ -25,5 +25,6 @@
 !/src/glyphs.js
 !/src/language.js
 !/src/play.js
+!/src/saves.js
 !/src/render.js
 !/src/style.css

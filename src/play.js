@@ -19,8 +19,8 @@ function play(id){
  const level=PY.levels[id],ch=level.chapter,pos=ch*100+level.level;
  let state;
  try {state=PY.create(id,data.proofs[id]||[])}
- catch{toast(LIB.errors.data);return}
- const available=PY.available(id),undoEdits=[],redoSteps=[];
+ catch{toast(LIB.errors.data);return false}
+ const available=PY.available(id),undoEdits=[],redoSteps=(data.redo[id]||[]).slice();
  let draft=(data.drafts[id]||[]).slice(),at=draft.length,replace=false;
  if(draft.includes('item')){
   const parsed=Lang.compile(draft);
@@ -30,9 +30,17 @@ function play(id){
  const stateTools=box('stateTools'),input=box('input',paper,feedback);
  const keyButtons=new Map();
  let nodes=new Map(),tail=null;
- if(draft.some(Lang.blank))at=Lang.blank(draft[data.positions[id]])?data.positions[id]:Lang.nextSlot(draft);
+ const cursor=data.positions[id];
+ if(Number.isInteger(cursor)&&cursor>=0&&cursor<=draft.length){
+  at=cursor;replace=!!data.selected[id]&&at<draft.length;
+  tail=data.tails[id]??null;
+ }else if(draft.some(Lang.blank))at=Lang.nextSlot(draft);
+ function saveCursor(){
+  data.positions[id]=at;data.selected[id]=replace;
+  if(tail===null)delete data.tails[id];else data.tails[id]=tail;
+ }
  function remember(){
-  data.last=id;data.drafts[id]=draft;data.positions[id]=at;
+  data.drafts[id]=draft;data.redo[id]=redoSteps;saveCursor();
   data.proofs[id]=state.steps.filter(s=>!s.premise).map(s=>s.command);
   if(state.won)data.solved[id]=true;
   save();
@@ -86,7 +94,7 @@ function play(id){
   let caret;
   function focus(i,select=false){
    at=i;replace=select;tail=null;
-   data.positions[id]=at;save();renderInput();
+   saveCursor();save();renderInput();
   }
   function move(dir){
    const index=holes.findIndex(w=>w.i===at);
@@ -170,7 +178,7 @@ function play(id){
    btn('new wordline',()=>insert(['br']),'','newline'),
    btn('answer',draft.length?submit:null,'answer','submit'));
  }
- paper.onclick=()=>{at=Lang.nextSlot(draft);replace=false;tail=null;renderInput()};
+ paper.onclick=()=>{at=Lang.nextSlot(draft);replace=false;tail=null;saveCursor();save();renderInput()};
  function snapshot(){
   undoEdits.push({draft:draft.slice(),at,replace,tail});
   if(undoEdits.length>100)undoEdits.shift();
@@ -378,9 +386,15 @@ function play(id){
  const header=top('chapter '+ch,()=>chapter(ch,id),btn('tutorial',()=>manual(id),'quiet','tutorial'));
  const left=box('proofArea',question,history,stateTools);
  const board=box('board',input,keyboard,actions);
+ App.visit(id);
  document.body.dataset.screen='play';
  root.replaceChildren(header,box('workspace',left,board));
  updateSteps();renderInput();
+ if(data.proofScroll[id]!==undefined)history.scrollTop=data.proofScroll[id];
+ App.watchScroll(history,()=>{
+  if(history.scrollHeight-history.clientHeight-history.scrollTop<2)delete data.proofScroll[id];
+  else data.proofScroll[id]=Math.max(0,Math.round(history.scrollTop));
+ });
 }
 globalThis.Game={play};
 })();

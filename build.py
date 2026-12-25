@@ -12,7 +12,7 @@ LETTERS = 'assets/letters.js'
 SCRIPTS = (
     'src/glyphs.js', LETTERS, 'content/levels.js', 'src/engine.js', 'src/language.js',
     *(f'content/ch{chapter}.js' for chapter in range(1, 7)),
-    'content/library.js', 'src/render.js', 'src/play.js', 'src/app.js',
+    'content/library.js', 'src/render.js', 'src/play.js', 'src/saves.js', 'src/app.js',
 )
 
 

@@ -215,11 +215,11 @@ second book . logic . third variant . 2014
 third book . math . picture and art
 terran translate this book . 1997
 plural me learn logic by this 3 book`],
- ['game creator',`terran create this logic game
+ ['game creator',`real strong create this logic game
 plural person help create this game
 some draw picture . some write computer sentence . some test game
 game creator take idea from teacher and other logic game
-artless game create mankind de language
+artless game create message from mankind
 me thank all helper and tester`],
  ['thank you',`from startpoint to endpoint
 from first sentence to prove ness

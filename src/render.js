@@ -1,6 +1,9 @@
 (() => {
 'use strict';
 // Letter strokes are part of the document. No external mask or font is needed.
+// The adaptation signature alone uses the author's MFATextBoard Be sign.
+// Keep it separate from the 1,408 original game glyphs and from lowercase be.
+const signatureBe='M25.078 65.078 10.0 65.078M17.539 65.078 25.078 57.539 10.0 42.461 17.539 34.922M47.843 52.01 47.843 34.922M47.843 43.466 30.755 43.466 30.755 52.01M30.755 65.078 47.843 65.078 47.843 56.534 30.755 56.534 30.755 65.078M59.843 65.078 90.0 65.078 90.0 50.0 59.843 50.0 59.843 65.078M59.843 50.0 74.922 34.922 90.0 50.0';
 const art=new Map();
 function letter(id){
  let svg=art.get(id);
@@ -10,7 +13,7 @@ function letter(id){
   svg.setAttribute('viewBox','0 0 100 100');
   svg.setAttribute('aria-hidden','true');
   const path=document.createElementNS(ns,'path');
-  path.setAttribute('d',MFA_PATHS[id]);
+  path.setAttribute('d',id==='Be'?signatureBe:MFA_PATHS[id]);
   svg.append(path);
   art.set(id,svg);
  }
@@ -59,7 +62,7 @@ function glyphs(str,cls=''){
   const pieces=/^\d+$/.test(word)?MFA.number(Number(word)).split(' '):[word];
   const atom=pieces.length>1?el('span','numeral'):line;
   for(const id of pieces){
-   if(!Object.hasOwn(MFA_PATHS,id))throw Error('No MFA glyph: '+id+' / '+str);
+   if(!Object.hasOwn(MFA_PATHS,id)&&!(cls==='authorName'&&id==='Be'))throw Error('No MFA glyph: '+id+' / '+str);
    const g=el('i','glyph');
    g.dataset.g=id;
    const label=caption(id);

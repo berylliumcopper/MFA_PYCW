@@ -32,12 +32,40 @@ if(!data.slots){
  delete data.infix;
  data.slots=true;
 }
-data.positions??={};
+Saves.defaults(data);
+const profile=debug||'normal';
+let recordScroll=null,scrollTimer;
+function watchScroll(el,capture){
+ clearTimeout(scrollTimer);
+ recordScroll=el?()=>{if(el.isConnected)capture()}:null;
+ if(el)el.onscroll=()=>{
+  if(!el.isConnected)return;
+  capture();clearTimeout(scrollTimer);scrollTimer=setTimeout(save,160);
+ };
+}
+function visit(view){
+ recordScroll?.();watchScroll(null);
+ data.view=view;
+ if(view!=='home')data.last=view;
+ // A direct link selects the initial destination, not every subsequent refresh.
+ if(debug==='solved'&&params.has('level')&&params.get('level')!==String(view)){
+  params.delete('level');
+  try{
+   const url=new URL(location.href);
+   url.searchParams.delete('level');
+   history.replaceState(null,'',url);
+  }catch{}
+ }
+ save();
+}
+addEventListener('pagehide',()=>{if(recordScroll)save()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&recordScroll)save()});
 // The original ?debug=1 profile is now the separate practice slot.
 if(debug==='blank'&&!data.practice){
  data.drafts={};data.practice=true;
 }
 function save(){
+ recordScroll?.();
  try{localStorage.setItem(store,JSON.stringify(data))}
  catch{if(!offline){offline=true;toast(LIB.errors.data)}}
 }
@@ -113,7 +141,7 @@ function top(title,back,...actions){
 }
 function settingsButton(){return btn('modify game',settings,'quiet','settings')}
 function settings(){
- const {body,pane}=modal('modify game');
+ const {body,pane,close}=modal('modify game');
  pane.classList.add('settings');
  pane.parentElement.classList.add('previewShade');
  const choices=box('themeChoices');
@@ -132,7 +160,57 @@ function settings(){
   choices.append(b);
  }
  mark();
- body.append(g('theme .'),choices);
+ const savePanel=box('transferState');
+ const fileInput=el('input','');
+ fileInput.type='file';fileInput.accept='.json,application/json';fileInput.hidden=true;
+ function status(message){
+  savePanel.replaceChildren(g(message));
+ }
+ function download(){
+  recordScroll?.();
+  const blob=new Blob([Saves.encode(data,profile)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),link=el('a','');
+  link.href=url;link.download='MFA_PYCW-'+profile+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  status('copy to terran data');
+ }
+ async function readFile(){
+  const file=fileInput.files[0];fileInput.value='';
+  if(!file)return;
+  savePanel.replaceChildren();
+  let next;
+  try{
+   if(file.size>5*1024*1024)throw Error('size');
+   next=Saves.decode(await file.text(),profile,themes);
+  }catch(error){
+   status(error.message==='profile'?'different data warehouse':LIB.errors.data);
+   return;
+  }
+  if(!pane.isConnected)return;
+  const apply=()=>{
+   // Write once, after validation and confirmation. A failed write leaves the
+   // currently open board, its draft and the existing saved slot intact.
+   try{localStorage.setItem(store,JSON.stringify(next))}
+   catch{status(LIB.errors.data);return}
+   watchScroll(null);
+   data=next;App.data=next;offline=false;
+   close();displayNames(data.showNames);applyTheme(data.theme);
+   restore(data.view);
+  };
+  const summary=g('win . '+Object.keys(next.solved).length+' . 78');
+  const yes=btn('yes',apply,'outline','import-yes');
+  const no=btn('no',()=>savePanel.replaceChildren(),'outline','import-no');
+  savePanel.append(summary,g('new data replace old data'),box('confirmImport',yes,no));
+  savePanel.scrollIntoView({block:'nearest'});
+ }
+ fileInput.onchange=readFile;
+ const incoming=btn('clone . copy from terran data',()=>fileInput.click(),'outline','import-save');
+ const outgoing=btn('clonefrom . copy to terran data',download,'outline','export-save');
+ incoming.setAttribute('aria-label','导入存档');outgoing.setAttribute('aria-label','导出存档');
+ body.append(box('settingRow',g('theme .'),choices),
+  box('settingRow saveRow',g('data warehouse'),box('transfers',incoming,outgoing)),
+  fileInput,savePanel);
 }
 function modal(header){
  const shade=box('shade'),pane=box('modal'),body=box('manualScroll');
@@ -167,8 +245,9 @@ function chapterCard(c){
  return b;
 }
 function home(){
+ visit('home');
  document.body.dataset.screen='home';
- const controls=box('tools',btn('complete de amount',stats,'quiet','stats'),settingsButton());
+ const controls=box('tools',btn('game creator',ending,'quiet','credits'),btn('complete de amount',stats,'quiet','stats'),settingsButton());
  const mast=box('mast',box('seal',g('logic'),g('logic game','small')),controls);
  function start(){
   const id=data.last;
@@ -181,7 +260,6 @@ function home(){
  const foot=box('chapterLabel',g('chapter'),box('hairline'),g('win . '+ids.reduce((a,c)=>a+done(c),0)+' . 78'));
  const rail=box('chapters',ids.map(chapterCard));
  const page=box('lobby',mast,center,foot,rail);
- if(unlocked(7))page.append(btn('game creator',ending,'endbtn'));
  root.replaceChildren(page);
 }
 function heading(k,title){
@@ -268,7 +346,20 @@ function manual(id,tab=id?'rule':'write',focus=''){
  open(tab);
 }
 function ending(){
- const {body}=modal('game creator');
+ const {body,pane}=modal('game creator');
+ pane.classList.add('credits');
+ const creators=box('creators');
+ // Paired titles and signatures follow the layout of the original MFA credits.
+ for(const [title,name,earth] of [
+  ['prove you can win de creator','real strong','真强悍'],
+  ['message from mankind de creator','artless game','Artless Games'],
+  ['this variant de creator','Be Cu','berylliumcopper']
+ ]){
+  const signature=box('byline',g(name,'authorName'));
+  signature.dataset.earth=earth;
+  creators.append(box('credit',g(title),signature));
+ }
+ body.append(creators);
  for(const [t,b] of LIB.end)body.append(block('def',t,b));
 }
 function goal(id,pick,withPremises=true){
@@ -293,7 +384,7 @@ function question(id,note){
 }
 function chapter(ch,jump){
  if(!unlocked(ch))return home();
- data.last=ch;save();document.body.dataset.screen='read';
+ visit(ch);document.body.dataset.screen='read';
  const nav=top('chapter '+ch,home,btn('complete de amount',stats,'quiet','stats'),btn('tutorial',()=>manual(),'quiet','tutorial'));
  const chapters=box('chapterTabs',ids.map(c=>btn(String(c),unlocked(c)?()=>chapter(c):null,c===ch?'selected':'')));
  const sidebar=box('sidebar',g('chapter','sideTitle'),chapters,g('riddle','sideTitle'));
@@ -320,19 +411,18 @@ function chapter(ch,jump){
  root.replaceChildren(nav,box('readLayout',sidebar,article));
  if(jump&&questions[jump])questions[jump].scrollIntoView({block:'center'});
  else article.scrollTop=data.scroll[ch]||0;
- let timer;
- article.onscroll=()=>{if(article.isConnected){data.scroll[ch]=Math.round(article.scrollTop);clearTimeout(timer);timer=setTimeout(save,160)}};
+ watchScroll(article,()=>{data.scroll[ch]=Math.max(0,Math.round(article.scrollTop))});
 }
-globalThis.App={root,data,home,chapter,goal,top,save,toast,manual,modal};
-function startPage(){
- const id=debug&&(params.get('level')||(debug==='solved'?'1.3':null));
- if(id&&Object.hasOwn(PY.levels,id))Game.play(id);
- else home();
- if(offline)toast(LIB.errors.data);
+globalThis.App={root,data,home,chapter,goal,top,save,toast,manual,modal,visit,watchScroll};
+function restore(view){
+ if(Saves.level(view)&&unlocked(PY.levels[view].chapter)){
+  if(Game.play(view)!==false)return;
+ }else if(Saves.chapter(view)&&unlocked(view))return chapter(view);
+ home();
 }
-// Rebuild the preview on every load, including old, empty or partially
-// edited profiles. Validate the whole replay before changing the saved slot.
-if(debug==='solved'){
+// An older preview always forced level 1.3 and never recorded the visible page.
+// Seed the independent slot once. Later visits keep edits, including an undo.
+if(debug==='solved'&&!data.previewReady){
  try{
   if(!await loadScript('debug/proofs.js')||!globalThis.DEBUG_PROOFS)
    throw Error('Could not load example proofs');
@@ -342,7 +432,9 @@ if(debug==='solved'){
    solved[id]=true;
   }
   if(Object.keys(solved).length!==73)throw Error('Incomplete replay');
-  data.proofs=proofs;data.solved=solved;data.drafts={};
+  data.proofs=proofs;data.solved=solved;data.previewReady=true;
+  data.view='home';
+  if(data.last==='1.3')delete data.last;
   delete data.seeded;
  }catch(error){
   document.getElementById('boot')?.remove();
@@ -351,7 +443,8 @@ if(debug==='solved'){
   return;
  }
 }
-if(debug)save();
-startPage();
+const initial=debug&&params.has('level')?params.get('level'):debug==='solved'?data.view:'home';
+restore(initial);
+if(offline)toast(LIB.errors.data);
 document.getElementById('boot')?.remove();
 })();
