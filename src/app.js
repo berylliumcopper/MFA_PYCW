@@ -12,9 +12,7 @@ function loadScript(src){
   document.head.append(script);
  });
 }
-// A file tab needs its blob mask before the first glyph is rendered.
 const file=location.protocol==='file:';
-if(file)await loadScript('assets/offline.js');
 // Only an explicit solved preview loads the example proofs online.
 // The practice profile and short aliases are for local development.
 const loopback=['127.0.0.1','localhost'].includes(location.hostname);
@@ -347,6 +345,7 @@ if(debug==='solved'){
   data.proofs=proofs;data.solved=solved;data.drafts={};
   delete data.seeded;
  }catch(error){
+  document.getElementById('boot')?.remove();
   console.error(error);
   root.replaceChildren(box('ending',g(LIB.errors.data),btn('again',()=>location.reload(),'outline','retry')));
   return;
@@ -354,4 +353,5 @@ if(debug==='solved'){
 }
 if(debug)save();
 startPage();
+document.getElementById('boot')?.remove();
 })();

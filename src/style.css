@@ -45,7 +45,6 @@
  /* Use a single glyph size for text and controls on each screen. */
  --play-size:clamp(19px,min(2.2vw,4.12vh),46px);
  --book-size:clamp(28px,2.94vw,54px);
- --atlas:url('../assets/glyphs.png');
 }
 :root.show-names{--cell-height:1.42}
 *{box-sizing:border-box}
@@ -69,7 +68,17 @@ button:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-
 *{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 .glyphs,.numeral{display:inline-flex;align-items:center;flex-wrap:nowrap;vertical-align:middle;max-width:100%}
 .glyph,.space,.sepspace{width:1em;height:calc(var(--cell-height)*1em);display:inline-block;flex:none}
-.glyph::before{content:"";display:block;width:1em;height:1em;background-color:currentColor;-webkit-mask:var(--atlas) var(--px) var(--py) / 4000% 3600% no-repeat;mask:var(--atlas) var(--px) var(--py) / 4000% 3600% no-repeat}
+.glyph>svg,#boot svg{display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3.55;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:var(--paper);color:var(--gold);z-index:1000}
+#boot .wordmark{display:flex;font-size:clamp(50px,7vw,104px)}
+#boot .wordmark svg{animation:loading 1.3s ease-in-out infinite alternate}
+#boot .wordmark svg:nth-child(2){animation-delay:.16s}
+#boot .wordmark svg:nth-child(3){animation-delay:.32s}
+#boot .wordmark svg:nth-child(4){animation-delay:.48s}
+@keyframes loading{from{opacity:.48}to{opacity:1}}
+#boot a{margin-top:.8em;padding:.2em .6em;border:1px solid var(--edge);border-radius:4px;color:var(--aqua);font-size:var(--ui)}
+#boot a:hover{border-color:currentColor}
+@media(prefers-reduced-motion:reduce){#boot .wordmark svg{animation:none}}
 .num{color:var(--gold)}
 .quiet,.outline,.primary,.go,.success,.endbtn{padding:.28em .77em;min-height:1.98em}
 .outline,.go,.endbtn{border:1px solid var(--accent-border)}
@@ -105,8 +114,8 @@ button.primary:not(:disabled):hover,button.answer:not(:disabled):hover{backgroun
 .meter .partial{background:var(--gold)}
 .endbtn{align-self:center;margin-top:1vh}
 .diagram{position:relative;height:9.5em;margin:1.4em auto;width:min(100%,23em)}
-.diagram svg{position:absolute;inset:0;overflow:visible;width:100%;height:100%;fill:none}
-.diagram path,.diagram circle,.diagram ellipse{vector-effect:non-scaling-stroke}
+.diagram>svg{position:absolute;inset:0;overflow:visible;width:100%;height:100%;fill:none}
+.diagram>svg path,.diagram>svg circle,.diagram>svg ellipse{vector-effect:non-scaling-stroke}
 .diagram .branch{stroke:color-mix(in srgb,var(--aqua) 56%,var(--paper));stroke-width:1.25}
 .diagram .route{stroke:var(--gold);stroke-width:1.65}
 .orbits{stroke:var(--aqua);stroke-width:1;opacity:.19}

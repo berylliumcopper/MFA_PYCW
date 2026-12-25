@@ -25,6 +25,12 @@
 
 同一来源的网页可以访问同一份浏览器存储。使用公共托管服务时，访问日志由托管方管理。[GitHub Pages 的数据收集说明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
 
+## 字形和构建
+
+普通游戏的脚本、样式和 1,408 个字的矢量笔画都已打包进 `index.html`。打开普通游戏后，阅读教材、切换章节和写证明都不需要再下载资源。只有完成档会额外读取 `debug/proofs.js`。
+
+修改 `src/`、`content/` 或 `assets/letters.js` 后，在仓库根目录用 Python 3.9 或更高版本运行 `python build.py`，将重新生成的 `index.html` 和源码一并提交。直接游玩不需要 Python。
+
 ## GitHub Pages
 
 仓库使用相对路径，可直接部署在 `/MFA_PYCW/`。在仓库的 **Settings → Pages** 选择 **Deploy from a branch**，选择 `main` 和 `/(root)` 后保存。仓库根目录包含 `.nojekyll`，不需要自定义构建工作流。详见 [GitHub Pages 发布来源配置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。

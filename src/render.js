@@ -1,6 +1,21 @@
 (() => {
 'use strict';
-const index=new Map(MFA.ids.map((g,i)=>[g,i]));
+// Letter strokes are part of the document. No external mask or font is needed.
+const art=new Map();
+function letter(id){
+ let svg=art.get(id);
+ if(!svg){
+  const ns='http://www.w3.org/2000/svg';
+  svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 100 100');
+  svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(ns,'path');
+  path.setAttribute('d',MFA_PATHS[id]);
+  svg.append(path);
+  art.set(id,svg);
+ }
+ return svg.cloneNode(true);
+}
 const el=(tag, cls='', ...children)=>{
  const node=document.createElement(tag);node.className=cls;
  for(const child of children.flat())if(child)node.append(child);
@@ -44,15 +59,13 @@ function glyphs(str,cls=''){
   const pieces=/^\d+$/.test(word)?MFA.number(Number(word)).split(' '):[word];
   const atom=pieces.length>1?el('span','numeral'):line;
   for(const id of pieces){
-   const i=index.get(id);
-   if(i===undefined)throw Error('No MFA glyph: '+id+' / '+str);
+   if(!Object.hasOwn(MFA_PATHS,id))throw Error('No MFA glyph: '+id+' / '+str);
    const g=el('i','glyph');
    g.dataset.g=id;
    const label=caption(id);
    g.dataset.label=label.text;
    g.style.setProperty('--label-size',label.size);
-   g.style.setProperty('--px', (i%MFA.cols)*100/(MFA.cols-1)+'%');
-   g.style.setProperty('--py', Math.floor(i/MFA.cols)*100/(MFA.rows-1)+'%');
+   g.append(letter(id));
    atom.append(g);
   }
   if(atom!==line)line.append(atom);

@@ -6,8 +6,8 @@
 !/README.md
 !/index.html
 !/assets/
-!/assets/glyphs.png
-!/assets/offline.js
+!/assets/letters.js
+!/build.py
 !/content/
 !/content/ch1.js
 !/content/ch2.js
