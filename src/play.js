@@ -42,7 +42,6 @@ function play(id){
  function remember(){
   data.drafts[id]=draft;data.redo[id]=redoSteps;saveCursor();
   data.proofs[id]=state.steps.filter(s=>!s.premise).map(s=>s.command);
-  if(state.won)data.solved[id]=true;
   save();
  }
  function failed(r){
@@ -345,7 +344,12 @@ function play(id){
   stateTools.replaceChildren(g('wordline . '+state.steps.length),
    btn('erase wordline',state.steps.length>level.premises.length?undo:null,'','undo'),
    btn('again',redoSteps.length?redo:null,'','redo'));
-  if(state.won)stateTools.append(btn('complete . continue',()=>chapter(ch,id),'success','complete'));
+  if(state.won){
+   data.solved[id]=true;
+   stateTools.append(btn('complete . continue',()=>chapter(ch,id),'success','complete'));
+  }
+  // Undo can reopen the proof without erasing the recorded win.
+  question.classList.toggle('cleared',!!data.solved[id]);
   history.scrollTop=history.scrollHeight;remember();
  }
  function undo(){

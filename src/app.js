@@ -379,12 +379,13 @@ function goal(id,pick,withPremises=true){
  return all;
 }
 function question(id,note){
- const l=PY.levels[id],card=box('block question');
+ const l=PY.levels[id],solved=data.solved[id];
+ const card=box('block question'+(solved?' cleared':''));
  card.dataset.question=id;
- const row=box('blockhead',g('riddle '+l.chapter+' . '+l.level),g(data.solved[id]?'complete':l.open?'you whether can prove this':'prove'));
+ const row=box('blockhead',g('riddle '+l.chapter+' . '+l.level),g(solved?'complete':l.open?'you whether can prove this':'prove'));
  card.append(row,goal(id),prose(note));
  if(l.open)card.append(g('you can ignore this riddle','optional'));
- card.append(btn(data.solved[id]?'see prove ness':'prove',()=>Game.play(id),'go','solve-'+id));
+ card.append(btn(solved?'see prove ness':'prove',()=>Game.play(id),'go','solve-'+id));
  card.onclick=e=>{if(!e.target.closest('button'))Game.play(id)};
  return card;
 }

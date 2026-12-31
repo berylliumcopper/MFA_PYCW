@@ -4,6 +4,7 @@ globalThis.LIB = {
  ['book',`left click chapter de number for choose chapter
 left click riddle de number for read riddle
 left click red square for start prove
+if you solve 1 riddle then this riddle de square change color
 click tutorial for learn write method
 click complete de amount for see you solve de riddle de amount`],
  ['write computer sentence',`you first click basic rule . rule or green if

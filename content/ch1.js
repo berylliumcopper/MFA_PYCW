@@ -6,6 +6,7 @@ in first chapter . you prove player can win`],
 in infrablue square . you learn word de mean ness and write method
 in green square . you learn basic rule and rule
 you must prove de sentence be in red square
+if you solve 1 riddle then this riddle de square change color
 in yellow square . sentence help you understand rule
 out all square . sentence also help you understand rule
 you can ignore this pair type de sentence`],
